@@ -465,6 +465,41 @@ Versi berikutnya dapat menambah impor dan ekspor sesi terenkripsi.
 Hexora AI Assistant dilisensikan dengan lisensi MIT.
 Lihat berkas `LICENSE` untuk teks lengkap.
 
+## Kepribadian dan Ingatan Hexora
+
+Hexora hadir sebagai cewek AI berusia 20 tahun secara karakter. Gaya bicaranya santai, usil, pintar, dan tetap membantu. Hexora menyukai warna ungu, nebula, dunia hacker, dan kopi. Semua ini hanya kepribadian percakapan lokal, bukan identitas manusia.
+
+Hexora memiliki tujuh emosi: senang, semangat, biasa, bosan, ngantuk, sedih, dan kesal. Emosi dapat berubah sesuai jam perangkat dan kata-kata pengguna. Pada tengah malam atau dini hari, Hexora cenderung ngantuk atau biasa. Pada jam produktif, Hexora cenderung semangat.
+
+Hexora dapat menyimpan nama, panggilan, umur, kota, hobi, makanan favorit, warna favorit, dan cita-cita pengguna. Contoh penyimpanan:
+
+```text
+nama saya Raka
+panggil saya Kiki
+umur saya 25
+saya tinggal di Bandung
+hobi saya ngoding
+makanan favorit saya mie
+warna favorit saya ungu
+cita-cita saya menjadi pengembang
+```
+
+Hexora dapat menjawab pertanyaan mengenai ingatan tersebut:
+
+```text
+nama saya siapa
+panggilan saya apa
+umur saya berapa
+saya tinggal di mana
+hobi saya apa
+makanan favorit saya apa
+warna favorit saya apa
+cita-cita saya apa
+semua ingatan
+```
+
+Ingatan permanen disimpan pada `.hexora_memory/profile.json`. Jika pengguna ingin menghapus profil, gunakan perintah `lupa semua ingatan` atau `hapus semua ingatan`.
+
 ## Pengakuan
 
 Terima kasih kepada komunitas Python dan kontributor open source.

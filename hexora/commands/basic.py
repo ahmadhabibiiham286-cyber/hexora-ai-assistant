@@ -13,12 +13,6 @@ class BasicCommands:
     """Kumpulan perintah dasar yang selalu tersedia."""
 
     def match(self, message: str) -> str | None:
-        if any(
-            word in message
-            for word in ("halo", "hai", "selamat pagi", "selamat siang", "selamat sore", "selamat malam")
-        ):
-            return "Halo! Saya Hexora. Ada yang bisa saya bantu?"
-
         if "siapa kamu" in message or "tentang dirimu" in message:
             return "Saya Hexora, asisten lokal yang membantu perhitungan, catatan, tugas, permainan, dan percakapan."
 
@@ -47,6 +41,7 @@ class BasicCommands:
 # Tidak ada panggilan jaringan pada jalur operasi standar.
 # Fungsi dapat diuji secara terpisah tanpa proses latar belakang.
 # Modul ini menggunakan data dan pustaka bawaan Python.
+# Perintah dasar tetap terpisah dari kepribadian dan memori permanen.
 # Tidak ada panggilan jaringan pada jalur operasi standar.
 # Fungsi dapat diuji secara terpisah tanpa proses latar belakang.
 # Modul ini menggunakan data dan pustaka bawaan Python.

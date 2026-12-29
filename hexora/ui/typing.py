@@ -33,6 +33,23 @@ def type_text(text: str, delay: float = 0.015) -> None:
     Typewriter(delay=delay).write(text)
 
 
+def loading_animation(label: str = "Hexora memproses", duration: float = 0.6) -> None:
+    """Tampilkan animasi loading singkat berbasis terminal."""
+
+    frames = ("◐", "◓", "◑", "◒")
+    end = time.monotonic() + duration
+    index = 0
+    sys.stdout.write(purple := "\033[95m")
+    sys.stdout.flush()
+    while time.monotonic() < end:
+        sys.stdout.write(f"\r{purple}{label} {frames[index % len(frames)]}\033[0m")
+        sys.stdout.flush()
+        time.sleep(0.08)
+        index += 1
+    sys.stdout.write("\r" + " " * (len(label) + 4) + "\r")
+    sys.stdout.flush()
+
+
 # Fungsi dapat diuji secara terpisah tanpa proses latar belakang.
 # Modul ini menggunakan data dan pustaka bawaan Python.
 # Tidak ada panggilan jaringan pada jalur operasi standar.

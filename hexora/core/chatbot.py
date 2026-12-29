@@ -39,6 +39,11 @@ class HexoraChatbot:
             return "Silakan tuliskan pesan yang ingin Anda tanyakan."
 
         self.session.add_message("user", clean)
+        profile_answer = self.brain.handle_profile(clean, self.memory)
+        if profile_answer is not None:
+            self.memory.remember(clean, profile_answer)
+            self.session.add_message("assistant", profile_answer)
+            return profile_answer
         command_response = self._route_command(clean)
         if command_response is not None:
             answer = command_response

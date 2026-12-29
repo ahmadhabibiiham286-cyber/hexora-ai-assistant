@@ -14,3 +14,14 @@ Semua perubahan penting Hexora dicatat pada berkas ini.
 ### Keamanan
 - Fungsi kalkulator membatasi ekspresi yang dievaluasi.
 - Data percakapan dan memori disimpan secara lokal.
+
+## Fitur Karakter — 2026-12-29
+
+### Ditambahkan
+- Kepribadian cewek AI 20 tahun yang santai, usil, pintar, dan menyukai ungu serta nebula.
+- Tujuh emosi Hexora yang berubah berdasarkan waktu dan percakapan.
+- Memori permanen untuk nama, panggilan, umur, kota, hobi, makanan favorit, warna favorit, dan cita-cita.
+- Deteksi emosi pengguna untuk sedih, senang, capek, marah, dan bosan.
+- Lebih dari 300 variasi respons dan lebih dari 100 kata kunci Indonesia/slang.
+- Sapaan otomatis untuk pagi, siang, sore, malam, dan tengah malam.
+- Banner ASCII kosmik, efek mengetik, dan animasi loading terminal.

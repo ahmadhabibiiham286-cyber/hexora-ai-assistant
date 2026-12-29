@@ -12,6 +12,7 @@ from config import describe_environment, ensure_directories
 from hexora.core.chatbot import HexoraChatbot
 from hexora.ui.banner import print_banner
 from hexora.ui.colors import cyan, dim, green, red, reset
+from hexora.ui.typing import loading_animation, type_text
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -38,7 +39,8 @@ def main(argv: list[str] | None = None) -> int:
 
     if arguments:
         response = assistant.respond(" ".join(arguments))
-        print(response)
+        loading_animation("Hexora berpikir")
+        type_text(green("Hexora:") + reset() + " " + response, delay=0.006)
         return 0
 
     print(cyan("Ketik 'bantuan' untuk melihat perintah atau 'keluar' untuk berhenti.") + reset())
@@ -57,8 +59,9 @@ def main(argv: list[str] | None = None) -> int:
             return 0
 
         try:
+            loading_animation("Hexora menjawab", duration=0.35)
             answer = assistant.respond(user_input)
-            print(green("Hexora:") + reset(), answer)
+            type_text(green("Hexora:") + reset() + " " + answer, delay=0.008)
         except Exception as error:
             print(red("Hexora mengalami gangguan lokal:") + reset(), str(error))
 

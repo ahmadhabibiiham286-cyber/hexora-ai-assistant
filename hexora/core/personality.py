@@ -7,14 +7,51 @@ Nada percakapan konsisten, ramah, ringkas, dan produktif.
 from __future__ import annotations
 
 import random
+from datetime import datetime
 
 
 class Personality:
     """Representasi parameter gaya bahasa Hexora."""
 
     def __init__(self, mode: str = "ramah") -> None:
-        allowed = {"ramah", "tenang", "formal", "ceria"}
+        allowed = {"ramah", "tenang", "formal", "ceria", "usil", "pintar"}
         self.mode = mode if mode in allowed else "ramah"
+
+    def time_greeting(self) -> str:
+        hour = datetime.now().hour
+        if 5 <= hour < 11:
+            period = "pagi"
+        elif 11 <= hour < 15:
+            period = "siang"
+        elif 15 <= hour < 18:
+            period = "sore"
+        elif 18 <= hour < 24:
+            period = "malam"
+        else:
+            period = "tengah malam"
+        greetings = {
+            "pagi": [
+                "Selamat pagi, bro! Hexora sudah nyala dan nebula sudah siap.",
+                "Pagi produktif, ya! Kopi dulu, baru taklukkan dunia.",
+            ],
+            "siang": [
+                "Selamat siang! Suasana ungu siang ini lagi ngedukung.",
+                "Hai siang, Hexora on duty. Mau ngapain dulu?",
+            ],
+            "sore": [
+                "Selamat sore. Cahaya ungu mulai turun, tapi otak Hexora tetap tajam.",
+                "Sore santai, tapi kalau ada masalah serius bisa dibahas juga.",
+            ],
+            "malam": [
+                "Selamat malam. Hexora masih online dan siap usil sedikit.",
+                "Malem, bro. Jangan lupa istirahat walau galaksi belum reda.",
+            ],
+            "tengah malam": [
+                "Selamat tengah malam. Insomnia squad, Hexora ikut jaga.",
+                "Masih nyala jam begini? Kita ngobrol pelan-pelan aja.",
+            ],
+        }
+        return random.choice(greetings[period])
 
     def greeting(self) -> str:
         greetings = {
@@ -34,7 +71,7 @@ class Personality:
         return random.choice(options)
 
     def set_mode(self, mode: str) -> bool:
-        if mode not in {"ramah", "tenang", "formal", "ceria"}:
+        if mode not in {"ramah", "tenang", "formal", "ceria", "usil", "pintar"}:
             return False
         self.mode = mode
         return True

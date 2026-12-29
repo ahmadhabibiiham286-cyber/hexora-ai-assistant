@@ -18,13 +18,16 @@ class Typewriter:
         self.stream = stream or sys.stdout
 
     def write(self, text: str, end: str = "\n") -> None:
-        for character in text:
-            self.stream.write(character)
+        try:
+            for character in text:
+                self.stream.write(character)
+                self.stream.flush()
+                if self.delay:
+                    time.sleep(self.delay)
+            self.stream.write(end)
             self.stream.flush()
-            if self.delay:
-                time.sleep(self.delay)
-        self.stream.write(end)
-        self.stream.flush()
+        except BrokenPipeError:
+            return
 
 
 def type_text(text: str, delay: float = 0.015) -> None:
@@ -39,15 +42,18 @@ def loading_animation(label: str = "Hexora memproses", duration: float = 0.6) ->
     frames = ("◐", "◓", "◑", "◒")
     end = time.monotonic() + duration
     index = 0
-    sys.stdout.write(purple := "\033[95m")
-    sys.stdout.flush()
-    while time.monotonic() < end:
-        sys.stdout.write(f"\r{purple}{label} {frames[index % len(frames)]}\033[0m")
+    try:
+        sys.stdout.write(purple := "\033[95m")
         sys.stdout.flush()
-        time.sleep(0.08)
-        index += 1
-    sys.stdout.write("\r" + " " * (len(label) + 4) + "\r")
-    sys.stdout.flush()
+        while time.monotonic() < end:
+            sys.stdout.write(f"\r{purple}{label} {frames[index % len(frames)]}\033[0m")
+            sys.stdout.flush()
+            time.sleep(0.08)
+            index += 1
+        sys.stdout.write("\r" + " " * (len(label) + 4) + "\r")
+        sys.stdout.flush()
+    except BrokenPipeError:
+        return
 
 
 # Fungsi dapat diuji secara terpisah tanpa proses latar belakang.

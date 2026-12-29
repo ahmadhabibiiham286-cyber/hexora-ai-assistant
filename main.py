@@ -54,7 +54,7 @@ def main(argv: list[str] | None = None) -> int:
         if not user_input:
             continue
 
-        if user_input.lower() in {"keluar", "exit", "quit"}:
+        if user_input.lower().strip() in {"keluar", "exit", "quit", "/keluar"}:
             print(green("Hexora: Sampai jumpa. Tetap produktif!") + reset())
             return 0
 

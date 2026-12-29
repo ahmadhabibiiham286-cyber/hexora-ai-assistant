@@ -465,6 +465,25 @@ Versi berikutnya dapat menambah impor dan ekspor sesi terenkripsi.
 Hexora AI Assistant dilisensikan dengan lisensi MIT.
 Lihat berkas `LICENSE` untuk teks lengkap.
 
+## Perintah Slash
+
+Hexora menyediakan 50 perintah slash lokal yang dapat dilihat dengan `/help` atau `/menu`. Perintah ditampilkan dalam tabel terminal yang rapi dan tidak memerlukan internet.
+
+Contoh:
+
+```text
+/waktu
+/hitung 12 * (4 + 3)
+/konversi 10 meter ke centimeter
+/catatan Beli kopi
+/lihatcatatan
+/tambahtodo Belajar Python
+/todo
+/tebakangka
+/password
+/profil
+```
+
 ## Kepribadian dan Ingatan Hexora
 
 Hexora hadir sebagai cewek AI berusia 20 tahun secara karakter. Gaya bicaranya santai, usil, pintar, dan tetap membantu. Hexora menyukai warna ungu, nebula, dunia hacker, dan kopi. Semua ini hanya kepribadian percakapan lokal, bukan identitas manusia.

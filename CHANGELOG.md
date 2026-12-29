@@ -5,6 +5,8 @@ Semua perubahan penting Hexora dicatat pada berkas ini.
 ## 1.0.0 — 2026-12-29
 
 ### Ditambahkan
+- 50 perintah slash dengan tabel `/help` dan `/menu`.
+- Perintah kalkulasi, konversi, catatan, tugas, hiburan, permainan, profil, dan sistem.
 - Struktur monorepo Hexora AI lengkap.
 - CLI percakapan interaktif dan perintah satu kali.
 - Kalkulator, konverter, catatan, tugas, pengingat, dan kata sandi lokal.

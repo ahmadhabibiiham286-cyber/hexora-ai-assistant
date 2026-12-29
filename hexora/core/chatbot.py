@@ -10,6 +10,7 @@ from typing import Any
 
 from hexora.commands.basic import BasicCommands
 from hexora.commands.fun import FunCommands
+from hexora.commands.slash import SlashCommands
 from hexora.commands.system import SystemCommands
 from hexora.commands.tools import ToolCommands
 from hexora.core.brain import Brain
@@ -30,6 +31,7 @@ class HexoraChatbot:
         self.fun = FunCommands()
         self.tools = ToolCommands()
         self.system = SystemCommands()
+        self.slash = SlashCommands()
 
     def respond(self, message: str) -> str:
         """Kembalikan respons yang sesuai untuk pesan pengguna."""
@@ -39,6 +41,12 @@ class HexoraChatbot:
             return "Silakan tuliskan pesan yang ingin Anda tanyakan."
 
         self.session.add_message("user", clean)
+        slash_answer = self.slash.match(clean, self.memory)
+        if slash_answer is not None:
+            if clean.lower().strip() != "/hapus":
+                self.memory.remember(clean, slash_answer)
+            self.session.add_message("assistant", slash_answer)
+            return slash_answer
         profile_answer = self.brain.handle_profile(clean, self.memory)
         if profile_answer is not None:
             self.memory.remember(clean, profile_answer)

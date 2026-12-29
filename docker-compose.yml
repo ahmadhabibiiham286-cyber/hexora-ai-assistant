@@ -1,0 +1,15 @@
+services:
+  hexora:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    stdin_open: true
+    tty: true
+    environment:
+      HEXORA_LANGUAGE: id-ID
+      HEXORA_MEMORY_DIR: /app/.hexora_memory
+    volumes:
+      - hexora-data:/app/.hexora_memory
+
+volumes:
+  hexora-data:

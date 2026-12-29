@@ -1,0 +1,2 @@
+# Runtime dependencies are intentionally minimal.
+# Hexora runs with the Python standard library and does not require network services.

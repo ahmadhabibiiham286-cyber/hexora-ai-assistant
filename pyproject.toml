@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hexora-ai-assistant"
+version = "1.0.0"
+description = "Asisten AI lokal berbasis Python dengan tema kosmik ungu"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "Hexora Contributors"}]
+keywords = ["assistant", "offline", "python", "indonesia"]
+
+[project.scripts]
+hexora = "main:main"
+
+[tool.setuptools.packages.find]
+include = ["hexora*", "features*"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+lint.ignore = ["RUF012", "BLE001"]
+
+[tool.pytest.ini_options]
+addopts = "-q"
+testpaths = ["tests"]

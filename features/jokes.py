@@ -15,7 +15,7 @@ class JokeProvider:
     DEFAULT = ["Kenapa variabel tidak pernah bingung? Karena sudah diberi nama."]
 
     def __init__(self, path=None):
-        self.path = Path(path) if path else None
+        self.path = Path(path) if path else Path(__file__).resolve().parents[1] / "data" / "jokes.json"
 
     def load(self):
         if self.path and self.path.exists():

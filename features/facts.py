@@ -6,7 +6,9 @@ Koleksi fakta ringkas untuk fitur percakapan.
 
 from __future__ import annotations
 
+import json
 import random
+from pathlib import Path
 
 
 class FactProvider:
@@ -17,10 +19,23 @@ class FactProvider:
         "Markdown dirancang agar mudah dibaca sekaligus diformat.",
     ]
 
+    def __init__(self, path=None):
+        self.path = Path(path) if path else Path(__file__).resolve().parents[1] / "data" / "facts.json"
+
     def random(self):
-        return random.choice(self.FACTS)
+        return random.choice(self.load())
 
     def all(self):
+        return self.load()
+
+    def load(self):
+        if self.path.exists():
+            try:
+                data = json.loads(self.path.read_text(encoding="utf-8"))
+                if isinstance(data, list):
+                    return data
+            except (json.JSONDecodeError, OSError):
+                pass
         return list(self.FACTS)
 
 

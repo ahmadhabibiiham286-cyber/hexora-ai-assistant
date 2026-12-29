@@ -2,9 +2,11 @@
 
 from __future__ import annotations
 
+import json
 import random
 import secrets
 from datetime import datetime
+from pathlib import Path
 
 from features.calculator import Calculator
 from features.converter import Converter
@@ -227,28 +229,13 @@ class SlashCommands:
             return "Gunakan mata uang: IDR, USD, EUR, atau SGD."
 
     def _joke(self, _: str) -> str:
-        jokes = (
-            "Kenapa bug betah? Karena punya reproduksi.",
-            "Apa hobi Hacker ungu? Nyari exploit di nebula.",
-            "Kenapa kopi di terminal hangat? Karena lagi compile.",
-        )
-        return random.choice(jokes)
+        return random.choice(self._load_data_list("jokes"))
 
     def _quote(self, _: str) -> str:
-        quotes = (
-            "Langkah kecil hari ini lebih kuat daripada niat besar yang ditunda.",
-            "Belajar konsisten mengubah kejutan menjadi kemampuan.",
-            "Jangan menunggu suasana sempurna untuk mulai.",
-        )
-        return random.choice(quotes)
+        return random.choice(self._load_data_list("quotes"))
 
     def _fact(self, _: str) -> str:
-        facts = (
-            "Python dinamai dari acara komedi, bukan dari nama ular.",
-            "Satu byte modern umumnya terdiri atas delapan bit.",
-            "Git adalah sistem kontrol versi terdistribusi.",
-        )
-        return random.choice(facts)
+        return random.choice(self._load_data_list("facts"))
 
     def _story(self, _: str) -> str:
         return (
@@ -350,13 +337,19 @@ class SlashCommands:
         return f"Kamu memilih {player}, Hexora memilih {hexora}: {result}."
 
     def _quiz(self, _: str) -> str:
-        questions = (
-            ("Bahasa pemrograman yang digunakan Hexora?", "python"),
-            ("Ibukota Indonesia?", "jakarta"),
-            ("Git adalah sistem apa?", "kontrol versi"),
-        )
-        question, answer = random.choice(questions)
-        return f"{question}\nJawaban: {answer}"
+        data = self._load_data_list("quiz")
+        item = random.choice(data)
+        return f"{item['pertanyaan']} Pilihan: {', '.join(item['pilihan'])}. Jawaban: {item['jawaban']}."
+
+    def _load_data_list(self, name: str) -> list:
+        path = Path(__file__).resolve().parents[2] / "data" / f"{name}.json"
+        try:
+            data = json.loads(path.read_text(encoding="utf-8"))
+            if isinstance(data, list):
+                return data
+        except (json.JSONDecodeError, OSError):
+            pass
+        return []
 
     def _profile(self, memory) -> str:
         if memory is None:

@@ -6,7 +6,9 @@ Penyedia lelucon, kutipan, fakta, kuis, dan permainan.
 
 from __future__ import annotations
 
+import json
 import random
+from pathlib import Path
 
 
 class FunCommands:
@@ -30,17 +32,27 @@ class FunCommands:
 
     def match(self, message: str) -> str | None:
         if "lelucon" in message or "joke" in message:
-            return random.choice(self.JOKES)
+            return random.choice(self._load("jokes", self.JOKES))
         if "kutipan" in message or "quote" in message:
-            return random.choice(self.QUOTES)
+            return random.choice(self._load("quotes", self.QUOTES))
         if "fakta" in message:
-            return random.choice(self.FACTS)
+            return random.choice(self._load("facts", self.FACTS))
         if "cerita" in message:
             return (
                 "Ada sebuah kota kecil di langit ungu. Setiap malam, penduduknya menyalakan lampu "
                 "untuk mengingatkan diri bahwa ide kecil dapat menjadi cahaya bagi banyak orang."
             )
         return None
+
+    def _load(self, name: str, fallback: list[str]) -> list[str]:
+        path = Path(__file__).resolve().parents[2] / "data" / f"{name}.json"
+        try:
+            data = json.loads(path.read_text(encoding="utf-8"))
+            if isinstance(data, list):
+                return data
+        except (json.JSONDecodeError, OSError):
+            pass
+        return fallback
 
 
 # Modul ini menggunakan data dan pustaka bawaan Python.

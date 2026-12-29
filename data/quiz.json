@@ -1,4 +1,452 @@
 [
-  {"pertanyaan":"Bahasa pemrograman yang digunakan Hexora?","jawaban":"python","pilihan":["Python","Rust","Java"]},
-  {"pertanyaan":"Ibukota Indonesia?","jawaban":"jakarta","pilihan":["Jakarta","Bandung","Surabaya"]}
+  {
+    "pertanyaan": "Planet terbesar di Tata Surya?",
+    "jawaban": "jupiter",
+    "pilihan": [
+      "Jupiter",
+      "Mars",
+      "Neptunus"
+    ]
+  },
+  {
+    "pertanyaan": "Planet terdekat dengan Matahari?",
+    "jawaban": "merkurius",
+    "pilihan": [
+      "Merkurius",
+      "Venus",
+      "Bumi"
+    ]
+  },
+  {
+    "pertanyaan": "Ibukota Indonesia?",
+    "jawaban": "jakarta",
+    "pilihan": [
+      "Jakarta",
+      "Surabaya",
+      "Bandung"
+    ]
+  },
+  {
+    "pertanyaan": "Bahasa pemrograman yang dibuat oleh Guido van Rossum?",
+    "jawaban": "python",
+    "pilihan": [
+      "Python",
+      "Ruby",
+      "Go"
+    ]
+  },
+  {
+    "pertanyaan": "Satu tahun cahaya mengukur apa?",
+    "jawaban": "jarak",
+    "pilihan": [
+      "Jarak",
+      "Waktu",
+      "Massa"
+    ]
+  },
+  {
+    "pertanyaan": "Satelit alami Bumi?",
+    "jawaban": "bulan",
+    "pilihan": [
+      "Bulan",
+      "Mars",
+      "Matahari"
+    ]
+  },
+  {
+    "pertanyaan": "Galaksi tempat Bumi berada?",
+    "jawaban": "bima sakti",
+    "pilihan": [
+      "Bima Sakti",
+      "Andromeda",
+      "Magellan"
+    ]
+  },
+  {
+    "pertanyaan": "Warna campuran merah dan biru?",
+    "jawaban": "ungu",
+    "pilihan": [
+      "Ungu",
+      "Hijau",
+      "Kuning"
+    ]
+  },
+  {
+    "pertanyaan": "Bintang terdekat setelah Matahari?",
+    "jawaban": "proxima centauri",
+    "pilihan": [
+      "Proxima Centauri",
+      "Sirius",
+      "Betelgeuse"
+    ]
+  },
+  {
+    "pertanyaan": "Lubang hitam di pusat Bima Sakti?",
+    "jawaban": "sagittarius a",
+    "pilihan": [
+      "Sagittarius A",
+      "Orion",
+      "Polaris"
+    ]
+  },
+  {
+    "pertanyaan": "Gas utama Matahari?",
+    "jawaban": "hidrogen",
+    "pilihan": [
+      "Hidrogen",
+      "Oksigen",
+      "Nitrogen"
+    ]
+  },
+  {
+    "pertanyaan": "Satuan dasar memori komputer?",
+    "jawaban": "byte",
+    "pilihan": [
+      "Byte",
+      "Meter",
+      "Liter"
+    ]
+  },
+  {
+    "pertanyaan": "Delapan bit sama dengan satu?",
+    "jawaban": "byte",
+    "pilihan": [
+      "Byte",
+      "Pixel",
+      "Word"
+    ]
+  },
+  {
+    "pertanyaan": "Sistem kontrol versi terdistribusi yang populer?",
+    "jawaban": "git",
+    "pilihan": [
+      "Git",
+      "FTP",
+      "DNS"
+    ]
+  },
+  {
+    "pertanyaan": "Bulan terbesar Jupiter?",
+    "jawaban": "ganymede",
+    "pilihan": [
+      "Ganymede",
+      "Europa",
+      "Io"
+    ]
+  },
+  {
+    "pertanyaan": "Planet bercincin paling terkenal?",
+    "jawaban": "saturnus",
+    "pilihan": [
+      "Saturnus",
+      "Uranus",
+      "Neptunus"
+    ]
+  },
+  {
+    "pertanyaan": "Cincin Saturnus banyak tersusun dari?",
+    "jawaban": "es",
+    "pilihan": [
+      "Es",
+      "Besi",
+      "Karet"
+    ]
+  },
+  {
+    "pertanyaan": "Warna matahari terbenam dapat terlihat merah karena?",
+    "jawaban": "hamburan cahaya",
+    "pilihan": [
+      "Hamburan cahaya",
+      "Gravitasi",
+      "Magnet"
+    ]
+  },
+  {
+    "pertanyaan": "Gerhana Matahari terjadi saat Bulan berada di antara?",
+    "jawaban": "matahari dan bumi",
+    "pilihan": [
+      "Matahari dan Bumi",
+      "Bumi dan Mars",
+      "Venus dan Mars"
+    ]
+  },
+  {
+    "pertanyaan": "Bintang yang meledak disebut?",
+    "jawaban": "supernova",
+    "pilihan": [
+      "Supernova",
+      "Komet",
+      "Asteroid"
+    ]
+  },
+  {
+    "pertanyaan": "Objek ruang dengan gravitasi sangat kuat?",
+    "jawaban": "lubang hitam",
+    "pilihan": [
+      "Lubang hitam",
+      "Planet",
+      "Nebula"
+    ]
+  },
+  {
+    "pertanyaan": "Awan gas dan debu antarbintang disebut?",
+    "jawaban": "nebula",
+    "pilihan": [
+      "Nebula",
+      "Meteorit",
+      "Asteroid"
+    ]
+  },
+  {
+    "pertanyaan": "Alat yang membagi cahaya menurut panjang gelombang?",
+    "jawaban": "spektroskop",
+    "pilihan": [
+      "Spektroskop",
+      "Mikroskop",
+      "Termometer"
+    ]
+  },
+  {
+    "pertanyaan": "Lapisan langit tempat aurora terjadi?",
+    "jawaban": "atmosfer",
+    "pilihan": [
+      "Atmosfer",
+      "Inti Bumi",
+      "Stratosfer"
+    ]
+  },
+  {
+    "pertanyaan": "Perluasan alam semesta dipercepat oleh?",
+    "jawaban": "energi gelap",
+    "pilihan": [
+      "Energi gelap",
+      "Massa udara",
+      "Sinar bulan"
+    ]
+  },
+  {
+    "pertanyaan": "Materi yang tidak memancarkan cahaya mudah diamati disebut?",
+    "jawaban": "materi gelap",
+    "pilihan": [
+      "Materi gelap",
+      "Atom neon",
+      "Gas oksigen"
+    ]
+  },
+  {
+    "pertanyaan": "Metode mendeteksi planet saat melintas di depan bintang?",
+    "jawaban": "transit",
+    "pilihan": [
+      "Transit",
+      "Radiasi",
+      "Refraksi"
+    ]
+  },
+  {
+    "pertanyaan": "Planet katai yang dulu planet utama?",
+    "jawaban": "pluto",
+    "pilihan": [
+      "Pluto",
+      "Eris",
+      "Ceres"
+    ]
+  },
+  {
+    "pertanyaan": "Bulan Saturnus dengan danau hidrokarbon?",
+    "jawaban": "titan",
+    "pilihan": [
+      "Titan",
+      "Europa",
+      "Ganymede"
+    ]
+  },
+  {
+    "pertanyaan": "Bulan Jupiter dengan samudra kemungkinan di bawah es?",
+    "jawaban": "europa",
+    "pilihan": [
+      "Europa",
+      "Titan",
+      "Ganymede"
+    ]
+  },
+  {
+    "pertanyaan": "Sabuk asteroid terletak antara planet?",
+    "jawaban": "mars dan jupiter",
+    "pilihan": [
+      "Mars dan Jupiter",
+      "Bumi dan Mars",
+      "Jupiter dan Saturnus"
+    ]
+  },
+  {
+    "pertanyaan": "Gerak bintang dan planet disebabkan oleh?",
+    "jawaban": "gravitasi",
+    "pilihan": [
+      "Gravitasi",
+      "Magnet",
+      "Listrik"
+    ]
+  },
+  {
+    "pertanyaan": "Warna bintang dipengaruhi oleh?",
+    "jawaban": "suhu permukaan",
+    "pilihan": [
+      "Suhu permukaan",
+      "Ukuran bulan",
+      "Jarak internet"
+    ]
+  },
+  {
+    "pertanyaan": "Sisa padat bintang bermassa rendah disebut?",
+    "jawaban": "katai putih",
+    "pilihan": [
+      "Katai putih",
+      "Raksasa merah",
+      "Nebula"
+    ]
+  },
+  {
+    "pertanyaan": "Bintang neutron berputar cepat disebut?",
+    "jawaban": "pulsar",
+    "pilihan": [
+      "Pulsar",
+      "Komet",
+      "Exoplanet"
+    ]
+  },
+  {
+    "pertanyaan": "Urutan langkah untuk menyelesaikan masalah disebut?",
+    "jawaban": "algoritma",
+    "pilihan": [
+      "Algoritma",
+      "Antena",
+      "Aplikasi"
+    ]
+  },
+  {
+    "pertanyaan": "Tipe data yang hanya benar atau salah?",
+    "jawaban": "boolean",
+    "pilihan": [
+      "Boolean",
+      "Float",
+      "String"
+    ]
+  },
+  {
+    "pertanyaan": "Bahasa markup untuk halaman web adalah?",
+    "jawaban": "html",
+    "pilihan": [
+      "HTML",
+      "SQL",
+      "Python"
+    ]
+  },
+  {
+    "pertanyaan": "Bahasa untuk mengatur tampilan halaman web?",
+    "jawaban": "css",
+    "pilihan": [
+      "CSS",
+      "Git",
+      "JSON"
+    ]
+  },
+  {
+    "pertanyaan": "Format pertukaran data berbasis teks ringan?",
+    "jawaban": "json",
+    "pilihan": [
+      "JSON",
+      "MP4",
+      "PNG"
+    ]
+  },
+  {
+    "pertanyaan": "Antarmuka komunikasi antar aplikasi disebut?",
+    "jawaban": "api",
+    "pilihan": [
+      "API",
+      "CPU",
+      "RAM"
+    ]
+  },
+  {
+    "pertanyaan": "Komponen memori sementara komputer?",
+    "jawaban": "ram",
+    "pilihan": [
+      "RAM",
+      "ROM",
+      "SSD"
+    ]
+  },
+  {
+    "pertanyaan": "Media penyimpanan yang lebih cepat dan tidak berputar?",
+    "jawaban": "ssd",
+    "pilihan": [
+      "SSD",
+      "HDD",
+      "DVD"
+    ]
+  },
+  {
+    "pertanyaan": "Nama sistem operasi open source berintikan Linux?",
+    "jawaban": "linux",
+    "pilihan": [
+      "Linux",
+      "Windows",
+      "macOS"
+    ]
+  },
+  {
+    "pertanyaan": "Warna spektrum dengan panjang gelombang pendek?",
+    "jawaban": "ungu",
+    "pilihan": [
+      "Ungu",
+      "Merah",
+      "Oranye"
+    ]
+  },
+  {
+    "pertanyaan": "Variasi lembut warna ungu disebut?",
+    "jawaban": "lilac",
+    "pilihan": [
+      "Lilac",
+      "Merah bata",
+      "Cokelat"
+    ]
+  },
+  {
+    "pertanyaan": "Planet dengan simetri rotasi hampir miring 98 derajat?",
+    "jawaban": "uranus",
+    "pilihan": [
+      "Uranus",
+      "Venus",
+      "Bumi"
+    ]
+  },
+  {
+    "pertanyaan": "Planet terjauh sebagai planet utama dari Matahari?",
+    "jawaban": "neptunus",
+    "pilihan": [
+      "Neptunus",
+      "Saturnus",
+      "Uranus"
+    ]
+  },
+  {
+    "pertanyaan": "Fenomena Big Bang menggambarkan?",
+    "jawaban": "perluasan alam semesta",
+    "pilihan": [
+      "Perluasan alam semesta",
+      "Ledakan gas bumi",
+      "Sebuah lubang"
+    ]
+  },
+  {
+    "pertanyaan": "Warna aurora yang dapat berasal dari oksigen tinggi?",
+    "jawaban": "merah",
+    "pilihan": [
+      "Merah",
+      "Hitam",
+      "Cokelat"
+    ]
+  }
 ]

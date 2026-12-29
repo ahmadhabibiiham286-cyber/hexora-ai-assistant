@@ -6,7 +6,9 @@ Sumber kutipan motivasi yang dapat digunakan tanpa internet.
 
 from __future__ import annotations
 
+import json
 import random
+from pathlib import Path
 
 
 class QuoteProvider:
@@ -16,10 +18,23 @@ class QuoteProvider:
         "Satu langkah nyata lebih berharga daripada seratus rencana yang ditunda.",
     ]
 
+    def __init__(self, path=None):
+        self.path = Path(path) if path else Path(__file__).resolve().parents[1] / "data" / "quotes.json"
+
     def random(self):
-        return random.choice(self.QUOTES)
+        return random.choice(self.load())
 
     def all(self):
+        return self.load()
+
+    def load(self):
+        if self.path.exists():
+            try:
+                data = json.loads(self.path.read_text(encoding="utf-8"))
+                if isinstance(data, list):
+                    return data
+            except (json.JSONDecodeError, OSError):
+                pass
         return list(self.QUOTES)
 
 

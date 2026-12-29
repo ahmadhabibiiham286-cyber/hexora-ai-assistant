@@ -5,6 +5,7 @@ Semua perubahan penting Hexora dicatat pada berkas ini.
 ## 1.0.0 — 2026-12-29
 
 ### Ditambahkan
+- Dataset JSON berisi 101 candaan, 100 kutipan, 108 fakta, 50 soal kuis, 103 kata kamus, dan 350 respons.
 - 50 perintah slash dengan tabel `/help` dan `/menu`.
 - Perintah kalkulasi, konversi, catatan, tugas, hiburan, permainan, profil, dan sistem.
 - Struktur monorepo Hexora AI lengkap.

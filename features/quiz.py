@@ -6,6 +6,9 @@ Soal pengetahuan umum dan pemeriksaan jawaban.
 
 from __future__ import annotations
 
+import json
+from pathlib import Path
+
 
 class Quiz:
     QUESTIONS = [
@@ -24,11 +27,23 @@ class Quiz:
 
     def __init__(self):
         self.index = 0
+        self.path = Path(__file__).resolve().parents[1] / "data" / "quiz.json"
+        self.questions = self.load()
+
+    def load(self):
+        if self.path.exists():
+            try:
+                data = json.loads(self.path.read_text(encoding="utf-8"))
+                if isinstance(data, list):
+                    return data
+            except (json.JSONDecodeError, OSError):
+                pass
+        return list(self.QUESTIONS)
 
     def current(self):
-        if self.index >= len(self.QUESTIONS):
+        if self.index >= len(self.questions):
             return None
-        return self.QUESTIONS[self.index]
+        return self.questions[self.index]
 
     def answer(self, text):
         item = self.current()

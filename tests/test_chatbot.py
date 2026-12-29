@@ -97,7 +97,8 @@ def test_core_slash_commands_work():
     assert "84" in bot.respond("/hitung 12 * (4 + 3)")
     assert "32" in bot.respond("/suhu 0 celsius fahrenheit").lower()
     assert "berat" not in bot.respond("/mood").lower() or "Mood" in bot.respond("/mood")
-    assert "kepala" in bot.respond("/koin") or "ekor" in bot.respond("/koin")
+    coin = bot.respond("/koin")
+    assert "kepala" in coin or "ekor" in coin
     assert "Dadu" in bot.respond("/dadu")
 
 

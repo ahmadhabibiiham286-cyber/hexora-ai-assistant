@@ -14,6 +14,7 @@ class SentimentAnalyzer:
     NEGATIVE = {"buruk", "sedih", "marah", "kecewa", "benci", "gagal", "masalah", "takut", "lelah"}
 
     def analyze(self, text: str) -> str:
+        """Analyze the input text and identify its sentiment or emotion."""
         lowered = text.lower()
         positive = sum(1 for word in self.POSITIVE if word in lowered)
         negative = sum(1 for word in self.NEGATIVE if word in lowered)
@@ -24,6 +25,7 @@ class SentimentAnalyzer:
         return "netral"
 
     def score(self, text: str) -> int:
+        """Return the sentiment score for the supplied text."""
         lowered = text.lower()
         positive = sum(1 for word in self.POSITIVE if word in lowered)
         negative = sum(1 for word in self.NEGATIVE if word in lowered)

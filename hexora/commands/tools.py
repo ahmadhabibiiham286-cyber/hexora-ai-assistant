@@ -16,12 +16,14 @@ class ToolCommands:
     """Menangani perintah yang memanggil fitur utilitas."""
 
     def __init__(self) -> None:
+        """Initialize this component and its local state."""
         self.calculator = Calculator()
         self.converter = Converter()
         self.notes = NoteStore()
         self.todos = TodoStore()
 
     def match(self, message: str) -> str | None:
+        """Return a command response when the input matches this handler."""
         if message.startswith("hitung "):
             expression = message[len("hitung ") :].strip()
             return self._calculate(expression)
@@ -52,12 +54,14 @@ class ToolCommands:
         return None
 
     def _calculate(self, expression: str) -> str:
+        """Handle the calculate operation for this component."""
         try:
             return f"Hasil: {self.calculator.evaluate(expression)}"
         except (ValueError, SyntaxError, ZeroDivisionError):
             return "Ekspresi tidak valid. Contoh: hitung 12 * (4 + 3)"
 
     def _convert(self, message: str) -> str:
+        """Handle the convert operation for this component."""
         parts = message.split()
         if len(parts) < 5:
             return "Format: konversi 10 meter ke centimeter"

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
+from typing import Any
 
 from features.dictionary import OfflineDictionary
 from features.facts import FactProvider
@@ -14,7 +15,7 @@ from features.quotes import QuoteProvider
 DATA_DIR = Path(__file__).resolve().parents[1] / "data"
 
 
-def load_json(name: str):
+def load_json(name: str) -> Any:
     """Muat berkas JSON dan kembalikan isi bervalidasi."""
 
     path = DATA_DIR / name
@@ -22,44 +23,51 @@ def load_json(name: str):
         return json.load(handle)
 
 
-def test_jokes_dataset_large():
+def test_jokes_dataset_large() -> None:
+    """Verify the joke catalog meets its minimum size."""
     jokes = load_json("jokes.json")
     assert len(jokes) >= 100
     assert len(set(jokes)) == len(jokes)
 
 
-def test_quotes_dataset_large():
+def test_quotes_dataset_large() -> None:
+    """Verify the quote catalog meets its minimum size."""
     quotes = load_json("quotes.json")
     assert len(quotes) >= 100
     assert len(set(quotes)) == len(quotes)
 
 
-def test_facts_dataset_large():
+def test_facts_dataset_large() -> None:
+    """Verify the fact catalog meets its minimum size."""
     facts = load_json("facts.json")
     assert len(facts) >= 100
     assert len(set(facts)) == len(facts)
 
 
-def test_quiz_dataset_large():
+def test_quiz_dataset_large() -> None:
+    """Verify the quiz catalog contains enough complete questions."""
     quiz = load_json("quiz.json")
     assert len(quiz) >= 50
     assert all(item["pertanyaan"] and item["jawaban"] and item["pilihan"] for item in quiz)
 
 
-def test_dictionary_dataset_large():
+def test_dictionary_dataset_large() -> None:
+    """Verify the dictionary catalog meets its minimum size."""
     dictionary = load_json("dictionary.json")
     assert len(dictionary) >= 100
     assert all(isinstance(key, str) and isinstance(value, str) for key, value in dictionary.items())
 
 
-def test_response_dataset_large():
+def test_response_dataset_large() -> None:
+    """Verify the response catalog contains enough variants."""
     responses = load_json("responses.json")
     total = sum(len(items) for items in responses.values())
     assert len(responses) == 7
     assert total >= 300
 
 
-def test_feature_providers_read_json():
+def test_feature_providers_read_json() -> None:
+    """Verify data-backed feature providers load their JSON catalogs."""
     assert len(JokeProvider().load()) >= 100
     assert len(QuoteProvider().load()) >= 100
     assert len(FactProvider().load()) >= 100

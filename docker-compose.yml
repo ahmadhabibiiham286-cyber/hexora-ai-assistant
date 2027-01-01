@@ -7,9 +7,10 @@ services:
     tty: true
     environment:
       HEXORA_LANGUAGE: id-ID
-      HEXORA_MEMORY_DIR: /app/.hexora_memory
+      HEXORA_MEMORY_DIR: /data/.hexora_memory
+    working_dir: /data
     volumes:
-      - hexora-data:/app/.hexora_memory
+      - hexora-data:/data
 
 volumes:
   hexora-data:

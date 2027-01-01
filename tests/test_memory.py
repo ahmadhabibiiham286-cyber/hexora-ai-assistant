@@ -9,13 +9,15 @@ from __future__ import annotations
 from hexora.core.memory import Memory
 
 
-def test_memory_remembers_recent(tmp_path, monkeypatch):
+def test_memory_remembers_recent() -> None:
+    """Verify recent conversation entries are retained within the configured limit."""
     memory = Memory(limit=2, persist=False)
     memory.remember("halo", "hai")
     assert memory.recent(1)[0]["user"] == "halo"
 
 
-def test_profile_memory():
+def test_profile_memory() -> None:
+    """Verify profile attributes can be saved, retrieved, and forgotten."""
     memory = Memory(persist=False)
     memory.set_profile("nama", "Raka")
     memory.set_profile("hobi", "ngoding")

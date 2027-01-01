@@ -21,14 +21,16 @@ class LocalDictionaryTranslator:
         "buruk": "bad",
     }
 
-    def translate_to_english(self, text):
+    def translate_to_english(self, text: str) -> str:
+        """Translate known Indonesian words using the local phrase table."""
         lowered = text.lower().strip()
         words = []
         for word in lowered.split():
             words.append(self.PAIRS.get(word, word))
         return " ".join(words)
 
-    def available_phrases(self):
+    def available_phrases(self) -> list[str]:
+        """Return the supported local translation phrases."""
         return sorted(self.PAIRS)
 
 

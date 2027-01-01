@@ -12,7 +12,7 @@ Langkah pemasangan dan verifikasi untuk Windows, Linux, macOS, Android Termux, s
 | Docker | Opsional untuk container. | `docker --version` dan `docker compose version`. |
 | Internet | Hanya saat mendapatkan source/image atau paket dev. | Setelah source siap, runtime offline. |
 
-Runtime Hexora menggunakan standard library Python. `requirements.txt` tidak memasang dependency eksternal. Paket pada `requirements-dev.txt` hanya diperlukan untuk pengembangan dan tes.
+Runtime Hexora menggunakan standard library Python. Instalasi dari source dilakukan dengan `python -m pip install .`; `requirements.txt` tidak memasang dependency eksternal. Paket pada `requirements-dev.txt` hanya diperlukan untuk pengembangan dan tes.
 
 ## 🟣 Windows PowerShell
 
@@ -23,8 +23,8 @@ git clone https://github.com/ahmadhabibiiham286-cyber/hexora-ai-assistant.git
 Set-Location hexora-ai-assistant
 py -3.10 -m venv .venv
 .\.venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
-python main.py
+python -m pip install .
+hexora
 ```
 
 Jika aktivasi script ditolak oleh kebijakan PowerShell, jangan ubah kebijakan global tanpa memahami risikonya. Gunakan interpreter langsung: ` .\.venv\Scripts\python.exe main.py` (tanpa spasi awal pada perintah).
@@ -38,8 +38,8 @@ git clone https://github.com/ahmadhabibiiham286-cyber/hexora-ai-assistant.git
 cd hexora-ai-assistant
 py -3.10 -m venv .venv
 .venv\Scripts\activate.bat
-python -m pip install -r requirements.txt
-python main.py
+python -m pip install .
+hexora
 ```
 
 Skrip proyek tersedia di `scripts\install.bat` dan `scripts\run.bat`. Tinjau script sebelum mengeksekusi file apa pun yang diunduh.
@@ -51,8 +51,8 @@ git clone https://github.com/ahmadhabibiiham286-cyber/hexora-ai-assistant.git
 cd hexora-ai-assistant
 python3 -m venv .venv
 . .venv/bin/activate
-python -m pip install -r requirements.txt
-python main.py
+python -m pip install .
+hexora
 ```
 
 Pada distro yang memisahkan modul venv, pasang paket venv menggunakan package manager distro. Jangan memasang proyek dengan hak root hanya untuk menjalankan CLI.
@@ -66,8 +66,8 @@ git clone https://github.com/ahmadhabibiiham286-cyber/hexora-ai-assistant.git
 cd hexora-ai-assistant
 python3 -m venv .venv
 source .venv/bin/activate
-python -m pip install -r requirements.txt
-python main.py
+python -m pip install .
+hexora
 ```
 
 Pastikan `python3` menunjuk pada interpreter yang Anda maksud. Gunakan `which python3` atau `python3 --version` untuk memeriksa lokasi dan versi.
@@ -99,7 +99,7 @@ docker compose run --rm hexora
 
 Build pertama membutuhkan image dasar tersedia secara lokal atau diunduh dari registry. Setelah build selesai, jalankan image tersebut secara offline selama seluruh material yang diperlukan sudah tersedia.
 
-Volume Compose menyimpan direktori memori runtime. Catatan/todo yang menggunakan working directory perlu diperiksa terpisah dan sebaiknya dipetakan melalui volume eksplisit jika ingin persistensi container.
+Volume Compose dipasang ke `/data`, yang menjadi working directory container. Profil, catatan, todo, dan memori runtime tersimpan di volume bernama tersebut.
 
 ## 🟣 Menjalankan Source Tanpa Instalasi
 
@@ -107,14 +107,14 @@ Setelah repository tersedia, jalankan `python main.py` langsung. Virtual environ
 
 Untuk sekali jalan, gunakan `python main.py "/hitung 12 * (4 + 3)"`. Shell akan mengirim teks tersebut sebagai argumen tunggal.
 
-## 🟣 Instalasi Editable sebagai Paket
+## 🟣 Instalasi Paket
 
 ```bash
-python -m pip install -e .
+python -m pip install .
 hexora --help
 ```
 
-Mode editable membantu kontributor menguji entry point package. Jika package build tools belum tersedia, `pip` mungkin memerlukan koneksi untuk mengambil build dependency.
+Perintah ini memasang package beserta katalog JSON dan entry point `hexora`. Kontributor dapat menggunakan `python -m pip install -e .` untuk mode editable. Jika build tools belum tersedia, `pip` mungkin perlu mengunduh build dependency.
 
 ## 🟣 Verifikasi Setelah Instalasi
 

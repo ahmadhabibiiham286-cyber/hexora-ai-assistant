@@ -23,6 +23,7 @@ class HexoraChatbot:
     """Asisten percakapan offline yang terstruktur."""
 
     def __init__(self) -> None:
+        """Initialize this component and its local state."""
         self.session = Session.create()
         self.memory = Memory()
         self.personality = Personality()
@@ -63,6 +64,7 @@ class HexoraChatbot:
         return answer
 
     def _route_command(self, message: str) -> str | None:
+        """Try the available natural-language command handlers in order."""
         lower = message.lower()
         basic_result = self.basic.match(lower)
         if basic_result:

@@ -7,6 +7,7 @@ from features.notes import NoteStore
 
 
 def main() -> None:
+    """Run the example program from the command line."""
     with TemporaryDirectory() as directory:
         store = NoteStore(Path(directory) / "catatan.json")
         store.add("Pelajari arsitektur Hexora")

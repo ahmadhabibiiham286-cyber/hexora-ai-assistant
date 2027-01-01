@@ -125,10 +125,12 @@ class SlangNormalizer:
     }
 
     def normalize(self, text: str) -> str:
+        """Normalize Indonesian text for consistent matching."""
         words = text.lower().split()
         return " ".join(self.MAPPING.get(word.strip(".,!?"), word) for word in words)
 
     def detect_slang(self, text: str) -> list[str]:
+        """Return slang terms recognized in the supplied text."""
         words = {word.strip(".,!?") for word in text.lower().split()}
         return sorted(words & set(self.MAPPING))
 

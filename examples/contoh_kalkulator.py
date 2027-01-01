@@ -4,6 +4,7 @@ from features.calculator import Calculator
 
 
 def main() -> None:
+    """Run the example program from the command line."""
     calculator = Calculator()
     print("12 * (4 + 3) =", calculator.evaluate("12 * (4 + 3)"))
     print("100 / 4 =", calculator.evaluate("100 / 4"))

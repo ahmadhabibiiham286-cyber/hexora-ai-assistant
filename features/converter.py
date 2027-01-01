@@ -23,6 +23,7 @@ class Converter:
     MASS = {"kilogram": 1.0, "kg": 1.0, "gram": 0.001, "g": 0.001, "ton": 1000.0, "pound": 0.45359237, "lb": 0.45359237}
 
     def convert(self, value: float, source: str, target: str) -> float:
+        """Convert a value between supported length, mass, or temperature units."""
         source = source.lower()
         target = target.lower()
         if source in {"celsius", "fahrenheit", "kelvin"} or target in {"celsius", "fahrenheit", "kelvin"}:
@@ -34,6 +35,7 @@ class Converter:
         raise KeyError("Pasangan satuan tidak didukung")
 
     def convert_temperature(self, value: float, source: str, target: str) -> float:
+        """Convert a temperature between Celsius, Fahrenheit, and Kelvin."""
         source = source.lower()
         target = target.lower()
         if source == "celsius":

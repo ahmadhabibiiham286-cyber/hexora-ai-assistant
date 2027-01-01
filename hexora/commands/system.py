@@ -14,6 +14,7 @@ class SystemCommands:
     """Perintah yang berhubungan dengan perangkat dan proses CLI."""
 
     def match(self, message: str) -> str | None:
+        """Return a command response when the input matches this handler."""
         if "status sistem" in message:
             return self.status()
         if "versi python" in message:
@@ -27,12 +28,14 @@ class SystemCommands:
         return None
 
     def status(self) -> str:
+        """Return a concise local runtime status."""
         return (
             f"Hexora aktif pada {platform.system()} dengan Python {platform.python_version()}, "
             "tanpa koneksi internet atau kunci API."
         )
 
     def diagnostic(self) -> str:
+        """Return safe Python and platform diagnostic details."""
         return (
             f"Python executable: {sys.executable}; versi: {platform.python_version()}; platform: {platform.platform()}."
         )

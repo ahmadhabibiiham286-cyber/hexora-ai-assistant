@@ -4,6 +4,7 @@ from hexora.core.chatbot import HexoraChatbot
 
 
 def main() -> None:
+    """Run the example program from the command line."""
     bot = HexoraChatbot()
     pertanyaan = ["Halo Hexora", "hitung 21 * 2", "lelucon"]
     for pesan in pertanyaan:

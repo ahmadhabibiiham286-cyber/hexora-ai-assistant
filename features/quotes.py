@@ -18,16 +18,20 @@ class QuoteProvider:
         "Satu langkah nyata lebih berharga daripada seratus rencana yang ditunda.",
     ]
 
-    def __init__(self, path=None):
+    def __init__(self, path: str | Path | None=None) -> None:
+        """Initialize this component and its local state."""
         self.path = Path(path) if path else Path(__file__).resolve().parents[1] / "data" / "quotes.json"
 
-    def random(self):
+    def random(self) -> str:
+        """Return a random entry from the local catalog."""
         return random.choice(self.load())
 
-    def all(self):
+    def all(self) -> list[str]:
+        """Return all entries from the local catalog."""
         return self.load()
 
-    def load(self):
+    def load(self) -> list[str]:
+        """Load entries from the local JSON catalog."""
         if self.path.exists():
             try:
                 data = json.loads(self.path.read_text(encoding="utf-8"))

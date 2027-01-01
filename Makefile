@@ -1,19 +1,26 @@
-.PHONY: install dev test lint run clean
+.PHONY: install dev test lint run docker-build docker-run clean
 
 install:
-	python -m pip install -r requirements.txt
+	python -m pip install .
 
 dev:
+	python -m pip install -e .
 	python -m pip install -r requirements-dev.txt
 
 test:
-	pytest -q
+	python -m pytest -q
 
 lint:
-	ruff check .
+	python -m ruff check .
 
 run:
 	python main.py
+
+docker-build:
+	docker compose build
+
+docker-run:
+	docker compose run --rm hexora
 
 clean:
 	find . -type d -name __pycache__ -exec rm -rf {} +

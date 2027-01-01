@@ -9,7 +9,8 @@ from __future__ import annotations
 from features.games import TextGames
 
 
-def test_guess_checker():
+def test_guess_checker() -> None:
+    """Verify the number game compares guesses in the correct direction."""
     game = TextGames(seed=1)
     assert game.check_guess(50, 40) == "lebih besar"
     assert game.check_guess(50, 60) == "lebih kecil"

@@ -35,12 +35,14 @@ class Brain:
     }
 
     def __init__(self) -> None:
+        """Initialize this component and its local state."""
         self.sentiment = SentimentAnalyzer()
         self.keywords = KeywordDetector()
         self.emotions = EmotionAnalyzer()
         self.responses = self._load_responses()
 
     def generate(self, message: str, memory: Memory, personality: Personality) -> str:
+        """Generate a response using local rules, profile memory, and personality."""
         normalized = re.sub(r"\s+", " ", message.strip().lower())
         profile_answer = self.handle_profile(normalized, memory)
         if profile_answer:
@@ -89,6 +91,7 @@ class Brain:
         return self._handle_profile(message.strip(), memory)
 
     def _handle_profile(self, message: str, memory: Memory) -> str | None:
+        """Handle requests to recall, save, or forget profile details."""
         normalized = message.lower()
         ask_phrases = {
             "nama": ("nama saya siapa", "siapa nama saya", "nama aku siapa"),
@@ -147,6 +150,7 @@ class Brain:
         return None
 
     def _load_responses(self) -> dict[str, list[str]]:
+        """Load valid response categories from the local JSON catalog."""
         path = Path(__file__).resolve().parents[2] / "data" / "responses.json"
         try:
             data = json.loads(path.read_text(encoding="utf-8"))

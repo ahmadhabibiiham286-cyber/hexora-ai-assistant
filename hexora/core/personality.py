@@ -14,10 +14,12 @@ class Personality:
     """Representasi parameter gaya bahasa Hexora."""
 
     def __init__(self, mode: str = "ramah") -> None:
+        """Initialize this component and its local state."""
         allowed = {"ramah", "tenang", "formal", "ceria", "usil", "pintar"}
         self.mode = mode if mode in allowed else "ramah"
 
     def time_greeting(self) -> str:
+        """Return a greeting appropriate for the current local time."""
         hour = datetime.now().hour
         if 5 <= hour < 11:
             period = "pagi"
@@ -54,6 +56,7 @@ class Personality:
         return random.choice(greetings[period])
 
     def greeting(self) -> str:
+        """Return the configured personality greeting."""
         greetings = {
             "ramah": ["Halo! Ada yang bisa saya bantu hari ini?", "Hai, saya Hexora. Mari mulai!"],
             "tenang": ["Selamat datang. Silakan sampaikan kebutuhan Anda.", "Saya siap mendengarkan."],
@@ -63,6 +66,7 @@ class Personality:
         return random.choice(greetings[self.mode])
 
     def encouragement(self) -> str:
+        """Return a short encouragement for the current mood."""
         options = [
             "Langkah kecil yang konsisten akan membentuk kemajuan besar.",
             "Anda sudah mulai; lanjutkan dengan satu langkah berikutnya.",
@@ -71,12 +75,14 @@ class Personality:
         return random.choice(options)
 
     def set_mode(self, mode: str) -> bool:
+        """Set the assistant personality mode."""
         if mode not in {"ramah", "tenang", "formal", "ceria", "usil", "pintar"}:
             return False
         self.mode = mode
         return True
 
     def summary(self) -> dict[str, str]:
+        """Return a compact description of the active personality."""
         return {
             "mode": self.mode,
             "gaya": "ringkas, membantu, dan tidak menghakimi",

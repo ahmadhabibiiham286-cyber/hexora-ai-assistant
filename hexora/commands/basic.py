@@ -13,6 +13,7 @@ class BasicCommands:
     """Kumpulan perintah dasar yang selalu tersedia."""
 
     def match(self, message: str) -> str | None:
+        """Return a command response when the input matches this handler."""
         if "siapa kamu" in message or "tentang dirimu" in message:
             return "Saya Hexora, asisten lokal yang membantu perhitungan, catatan, tugas, permainan, dan percakapan."
 
@@ -28,6 +29,7 @@ class BasicCommands:
         return None
 
     def help_text(self) -> str:
+        """Return the human-readable list of available commands."""
         return (
             "Perintah tersedia: bantuan, waktu, tanggal, hitung [ekspresi], "
             "konversi [nilai] [dari] ke [ke], catatan simpan [isi], catatan baca, "

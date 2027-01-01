@@ -138,6 +138,7 @@ class KeywordDetector:
     }
 
     def detect(self, text: str) -> list[str]:
+        """Return recognized keywords and topics in the input."""
         lowered = text.lower()
         found = []
         for category, phrases in self.KEYWORDS.items():
@@ -147,6 +148,7 @@ class KeywordDetector:
         return found
 
     def is_topic(self, text: str, category: str) -> bool:
+        """Check whether text matches one of the known topics."""
         lowered = text.lower()
         return any(phrase in lowered for phrase in self.KEYWORDS.get(category, ()))
 

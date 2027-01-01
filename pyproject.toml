@@ -15,8 +15,15 @@ keywords = ["assistant", "offline", "python", "indonesia"]
 [project.scripts]
 hexora = "main:main"
 
+[tool.setuptools]
+include-package-data = true
+py-modules = ["config", "main"]
+
 [tool.setuptools.packages.find]
-include = ["hexora*", "features*"]
+include = ["data*", "hexora*", "features*"]
+
+[tool.setuptools.package-data]
+data = ["*.json"]
 
 [tool.ruff]
 line-length = 120

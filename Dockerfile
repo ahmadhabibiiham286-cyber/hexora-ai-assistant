@@ -1,13 +1,23 @@
 FROM python:3.12-slim
 
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    HEXORA_MEMORY_DIR=/data/.hexora_memory
+
 WORKDIR /app
+COPY pyproject.toml setup.py README.md ./
+COPY config.py main.py ./
+COPY data ./data
+COPY features ./features
+COPY hexora ./hexora
+RUN python -m pip install --no-cache-dir .
 
-COPY requirements.txt requirements.txt
-RUN python -m pip install --no-cache-dir -r requirements.txt
+RUN groupadd --system hexora \
+    && useradd --system --gid hexora --create-home hexora \
+    && mkdir -p /data \
+    && chown hexora:hexora /data
 
-COPY . .
+WORKDIR /data
+USER hexora
 
-ENV PYTHONUNBUFFERED=1
-ENV HEXORA_LANGUAGE=id-ID
-
-CMD ["python", "main.py"]
+ENTRYPOINT ["hexora"]

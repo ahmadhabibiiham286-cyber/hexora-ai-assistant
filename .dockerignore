@@ -1,0 +1,17 @@
+.git
+.venv
+__pycache__
+*.py[cod]
+.pytest_cache
+.ruff_cache
+.mypy_cache
+build
+dist
+*.egg-info
+.env
+.hexora_memory
+.hexora_notes.json
+.hexora_todo.json
+.hexora_reminders.json
+tests
+docs

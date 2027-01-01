@@ -14,7 +14,8 @@ class StoryGenerator:
     CHARACTERS = ["penjelajah muda", "robot penjaga", "kartografer bintang", "pemilik toko cahaya"]
     GOALS = ["menemukan peta hilang", "membawa kembali bintang", "memecahkan kode kuno", "menghidupkan kota"]
 
-    def generate(self):
+    def generate(self) -> str:
+        """Build a short story from randomly selected local elements."""
         place = random.choice(self.PLACES)
         character = random.choice(self.CHARACTERS)
         goal = random.choice(self.GOALS)

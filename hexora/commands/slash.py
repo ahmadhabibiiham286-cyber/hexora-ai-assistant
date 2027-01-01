@@ -13,6 +13,7 @@ from features.converter import Converter
 from features.notes import NoteStore
 from features.password_gen import PasswordGenerator
 from features.todo import TodoStore
+from hexora.core.memory import Memory
 
 
 class SlashCommands:
@@ -72,6 +73,7 @@ class SlashCommands:
     }
 
     def __init__(self) -> None:
+        """Initialize this component and its local state."""
         self.calculator = Calculator()
         self.converter = Converter()
         self.notes = NoteStore()
@@ -80,7 +82,7 @@ class SlashCommands:
         self.secret_number = secrets.randbelow(100) + 1
         self.word_to_guess = random.choice(("nebula", "kopi", "ungu", "hacker", "bintang"))
 
-    def match(self, message: str, memory=None) -> str | None:
+    def match(self, message: str, memory: Memory | None=None) -> str | None:
         """Kembalikan hasil perintah slash, atau None untuk pesan normal."""
 
         lowered = message.strip().lower()
@@ -158,6 +160,7 @@ class SlashCommands:
         return handlers[command](argument)
 
     def _help(self, argument: str = "") -> str:
+        """Handle the help operation for this component."""
         rows = list(self.COMMANDS.items())
         width_command = max(len(command) for command, _ in rows)
         width_description = max(len(description) for _, description in rows)
@@ -168,21 +171,26 @@ class SlashCommands:
         lines.append(border)
         return "\n".join(lines)
 
-    def _clear_history(self, memory) -> str:
+    def _clear_history(self, memory: Memory | None) -> str:
+        """Handle the clear history operation for this component."""
         if memory is not None:
             memory.clear()
         return "Riwayat percakapan aktif telah dihapus."
 
     def _time(self, _: str) -> str:
+        """Handle the time operation for this component."""
         return f"Waktu lokal: {datetime.now().strftime('%H:%M:%S')}"
 
     def _date(self, _: str) -> str:
+        """Handle the date operation for this component."""
         return f"Tanggal: {datetime.now().strftime('%d %B %Y')}"
 
     def _day(self, _: str) -> str:
+        """Handle the day operation for this component."""
         return f"Hari: {datetime.now().strftime('%A')}"
 
     def _calculate(self, expression: str) -> str:
+        """Handle the calculate operation for this component."""
         if not expression:
             return "Gunakan: /hitung 12 * (4 + 3)"
         try:
@@ -191,18 +199,23 @@ class SlashCommands:
             return "Ekspresi tidak valid."
 
     def _conversion(self, argument: str) -> str:
+        """Handle the conversion operation for this component."""
         return self._convert_generic(argument)
 
     def _temperature(self, argument: str) -> str:
+        """Handle the temperature operation for this component."""
         return self._convert_generic(argument)
 
     def _distance(self, argument: str) -> str:
+        """Handle the distance operation for this component."""
         return self._convert_generic(argument)
 
     def _weight(self, argument: str) -> str:
+        """Handle the weight operation for this component."""
         return self._convert_generic(argument)
 
     def _convert_generic(self, argument: str) -> str:
+        """Handle the convert generic operation for this component."""
         parts = argument.split()
         if len(parts) < 3:
             return "Format: /konversi 10 meter ke centimeter"
@@ -216,6 +229,7 @@ class SlashCommands:
             return "Satuan tidak dikenali."
 
     def _currency(self, argument: str) -> str:
+        """Handle the currency operation for this component."""
         rates = {"idr": 1.0, "usd": 16700.0, "eur": 18200.0, "sgd": 12700.0}
         parts = argument.lower().split()
         if len(parts) < 3:
@@ -229,25 +243,31 @@ class SlashCommands:
             return "Gunakan mata uang: IDR, USD, EUR, atau SGD."
 
     def _joke(self, _: str) -> str:
+        """Handle the joke operation for this component."""
         return random.choice(self._load_data_list("jokes"))
 
     def _quote(self, _: str) -> str:
+        """Handle the quote operation for this component."""
         return random.choice(self._load_data_list("quotes"))
 
     def _fact(self, _: str) -> str:
+        """Handle the fact operation for this component."""
         return random.choice(self._load_data_list("facts"))
 
     def _story(self, _: str) -> str:
+        """Handle the story operation for this component."""
         return (
             "Di tepi nebula ungu, seorang pilot dan seekor AI menemukan peta bintang "
             "yang hanya muncul saat secangkir kopi diminum bersama."
         )
 
     def _poem(self, _: str) -> str:
+        """Handle the poem operation for this component."""
         poems = "Langit ungu bintang berkelip,\nKopi hangat menemani pip,\nWalau malam terasa tipis,\nHexora hadir, kamu tidak terpisah."
         return poems
 
     def _guess_word(self, argument: str) -> str:
+        """Handle the guess word operation for this component."""
         if not argument:
             return f"Tebak kata dengan petunjuk tema Hexora: kata diawali {self.word_to_guess[0].upper()}. "
         if argument.lower() == self.word_to_guess:
@@ -257,17 +277,20 @@ class SlashCommands:
         return "Belum tepat. Coba kata lain yang berhubungan dengan ruang, kopi, atau hacker."
 
     def _save_note(self, argument: str) -> str:
+        """Handle the save note operation for this component."""
         if not argument:
             return "Format: /catatan isi catatan"
         return f"Catatan tersimpan: {self.notes.add(argument)}"
 
     def _list_notes(self) -> str:
+        """Handle the list notes operation for this component."""
         notes = self.notes.list_notes()
         if not notes:
             return "Belum ada catatan."
         return "\n".join(f"{index}. {note}" for index, note in enumerate(notes, start=1))
 
     def _remove_note(self, argument: str) -> str:
+        """Handle the remove note operation for this component."""
         try:
             index = int(argument) - 1
             removed = self.notes.remove(index)
@@ -276,17 +299,20 @@ class SlashCommands:
             return "Gunakan /hapuscatatan 1 untuk menghapus catatan nomor satu."
 
     def _list_todo(self) -> str:
+        """Handle the list todo operation for this component."""
         items = self.todos.list_items()
         if not items:
             return "Belum ada tugas."
         return "\n".join(f"{index}. {item}" for index, item in enumerate(items, start=1))
 
     def _add_todo(self, argument: str) -> str:
+        """Handle the add todo operation for this component."""
         if not argument:
             return "Format: /tambahtodo nama tugas"
         return f"Tugas ditambahkan: {self.todos.add(argument)}"
 
     def _complete_todo(self, argument: str) -> str:
+        """Handle the complete todo operation for this component."""
         try:
             title = self.todos.complete(int(argument) - 1)
             return f"Tugas diselesaikan: {title}"
@@ -294,6 +320,7 @@ class SlashCommands:
             return "Gunakan /selesaitodo 1 untuk menyelesaikan tugas nomor satu."
 
     def _random(self, argument: str) -> str:
+        """Handle the random operation for this component."""
         parts = argument.split()
         try:
             minimum = int(parts[0]) if parts else 0
@@ -305,9 +332,11 @@ class SlashCommands:
             return "Format: /acak 1 100"
 
     def _games(self, _: str) -> str:
+        """Handle the games operation for this component."""
         return "Permainan: /tebakangka, /tebak, /suit batu/gunting/kertas, dan /kuis."
 
     def _guess_number(self, argument: str) -> str:
+        """Handle the guess number operation for this component."""
         if not argument:
             return "Aku sudah memilih angka 1 sampai 100. Tebak dengan /tebakangka 50."
         try:
@@ -322,6 +351,7 @@ class SlashCommands:
         return "Tepat! Angka baru sudah dipilih untuk ronde berikutnya."
 
     def _suit(self, argument: str) -> str:
+        """Handle the suit operation for this component."""
         allowed = {"batu", "gunting", "kertas"}
         player = argument.lower().strip()
         if player not in allowed:
@@ -337,11 +367,13 @@ class SlashCommands:
         return f"Kamu memilih {player}, Hexora memilih {hexora}: {result}."
 
     def _quiz(self, _: str) -> str:
+        """Handle the quiz operation for this component."""
         data = self._load_data_list("quiz")
         item = random.choice(data)
         return f"{item['pertanyaan']} Pilihan: {', '.join(item['pilihan'])}. Jawaban: {item['jawaban']}."
 
     def _load_data_list(self, name: str) -> list:
+        """Handle the load data list operation for this component."""
         path = Path(__file__).resolve().parents[2] / "data" / f"{name}.json"
         try:
             data = json.loads(path.read_text(encoding="utf-8"))
@@ -351,7 +383,8 @@ class SlashCommands:
             pass
         return []
 
-    def _profile(self, memory) -> str:
+    def _profile(self, memory: Memory | None) -> str:
+        """Handle the profile operation for this component."""
         if memory is None:
             return "Memori profil belum tersedia."
         profile = memory.profile_items()
@@ -359,7 +392,8 @@ class SlashCommands:
             return "Belum ada ingatan profil. Gunakan /ingat nama Raka."
         return "\n".join(f"{key.replace('_', ' ').title()}: {value}" for key, value in profile.items())
 
-    def _remember(self, argument: str, memory) -> str:
+    def _remember(self, argument: str, memory: Memory | None) -> str:
+        """Handle the remember operation for this component."""
         parts = argument.split(maxsplit=1)
         if len(parts) < 2 or memory is None:
             return "Format: /ingat nama Raka"
@@ -379,7 +413,8 @@ class SlashCommands:
         memory.set_profile(key, parts[1])
         return f"Ingatan disimpan: {key.replace('_', ' ')} = {parts[1]}"
 
-    def _forget(self, argument: str, memory) -> str:
+    def _forget(self, argument: str, memory: Memory | None) -> str:
+        """Handle the forget operation for this component."""
         if memory is None:
             return "Memori profil belum tersedia."
         key = argument.strip().lower()

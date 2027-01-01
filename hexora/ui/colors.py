@@ -16,30 +16,37 @@ DIM = "\033[2m"
 
 
 def reset() -> str:
+    """Return the terminal reset escape sequence."""
     return RESET
 
 
 def purple(text: str = "") -> str:
+    """Apply the purple terminal color to the supplied text."""
     return PURPLE + text
 
 
 def cyan(text: str = "") -> str:
+    """Apply the cyan terminal color to the supplied text."""
     return CYAN + text
 
 
 def green(text: str = "") -> str:
+    """Apply the green terminal color to the supplied text."""
     return GREEN + text
 
 
 def yellow(text: str = "") -> str:
+    """Apply the yellow terminal color to the supplied text."""
     return YELLOW + text
 
 
 def red(text: str = "") -> str:
+    """Apply the red terminal color to the supplied text."""
     return RED + text
 
 
 def dim(text: str = "") -> str:
+    """Apply the dim terminal style to the supplied text."""
     return DIM + text
 
 

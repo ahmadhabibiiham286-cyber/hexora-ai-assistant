@@ -11,11 +11,13 @@ import pytest
 from features.calculator import Calculator
 
 
-def test_calculator_basic():
+def test_calculator_basic() -> None:
+    """Verify arithmetic expressions evaluate correctly."""
     assert Calculator().evaluate("12 * (4 + 3)") == 84
 
 
-def test_calculator_rejects_names():
+def test_calculator_rejects_names() -> None:
+    """Verify arbitrary Python names are rejected by the calculator."""
     with pytest.raises(ValueError):
         Calculator().evaluate("__import__('os')")
 

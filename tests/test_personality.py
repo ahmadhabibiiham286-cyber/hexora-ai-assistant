@@ -9,13 +9,15 @@ from __future__ import annotations
 from hexora.core.personality import Personality
 
 
-def test_personality_mode():
+def test_personality_mode() -> None:
+    """Verify personality modes can be selected."""
     personality = Personality()
     assert personality.set_mode("formal")
     assert personality.mode == "formal"
 
 
-def test_personality_has_hexora_modes():
+def test_personality_has_hexora_modes() -> None:
+    """Verify the expected Hexora personality modes are available."""
     personality = Personality()
     assert personality.set_mode("usil")
     assert personality.set_mode("pintar")

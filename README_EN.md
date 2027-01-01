@@ -158,11 +158,11 @@ git clone https://github.com/ahmadhabibiiham286-cyber/hexora-ai-assistant.git
 cd hexora-ai-assistant
 python3 -m venv .venv
 source .venv/bin/activate
-python -m pip install -r requirements.txt
-python main.py
+python -m pip install .
+hexora
 ```
 
-On Windows, create and activate the environment with `py -3.10 -m venv .venv` and `.venv\Scripts\Activate.ps1`. `pip install -r requirements.txt` is intentionally minimal because runtime uses the Python standard library.
+On Windows, create and activate the environment with `py -3.10 -m venv .venv` and `.venv\Scripts\Activate.ps1`, then run `python -m pip install .` and `hexora`. Runtime uses the Python standard library; `requirements.txt` does not install external runtime dependencies.
 
 
 <a id="cross-platform-installation"></a>
@@ -411,6 +411,7 @@ hexora-ai-assistant/
 ├── SUPPORT.md
 ├── config.py
 ├── data/
+│   ├── __init__.py
 │   ├── dictionary.json
 │   ├── facts.json
 │   ├── jokes.json

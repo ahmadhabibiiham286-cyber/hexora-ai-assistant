@@ -16,6 +16,7 @@ class Memory:
     """Menyimpan pasangan pesan dalam sesi dan secara opsional ke berkas."""
 
     def __init__(self, limit: int = 100, persist: bool = True) -> None:
+        """Initialize this component and its local state."""
         self.limit = max(1, limit)
         self.persist = persist
         self.records: list[dict[str, str]] = []
@@ -26,6 +27,7 @@ class Memory:
             self._load()
 
     def remember(self, user_message: str, assistant_message: str) -> None:
+        """Record a user and assistant message in recent memory."""
         record = {"user": user_message, "assistant": assistant_message}
         self.records.append(record)
         if len(self.records) > self.limit:
@@ -34,20 +36,24 @@ class Memory:
             self._save()
 
     def recent(self, count: int = 5) -> list[dict[str, str]]:
+        """Return the requested number of recent conversation entries."""
         if count <= 0:
             return []
         return list(self.records[-count:])
 
     @property
     def size(self) -> int:
+        """Return the number of stored conversation entries."""
         return len(self.records)
 
     def clear(self) -> None:
+        """Clear the current in-memory conversation history."""
         self.records.clear()
         if self.persist:
             self._save()
 
     def _load(self) -> None:
+        """Load the local data catalog, falling back to built-in entries when needed."""
         self.path.parent.mkdir(parents=True, exist_ok=True)
         if not self.path.exists():
             return
@@ -59,12 +65,14 @@ class Memory:
             self.records = []
 
     def _save(self) -> None:
+        """Persist the current state to its local JSON file."""
         try:
             self.path.write_text(json.dumps(self.records, ensure_ascii=False, indent=2), encoding="utf-8")
         except OSError:
             return
 
     def export(self) -> dict[str, Any]:
+        """Return a copy of conversation history for serialization."""
         return {"limit": self.limit, "records": list(self.records)}
 
     def set_profile(self, key: str, value: str) -> None:
@@ -104,6 +112,7 @@ class Memory:
         self._save_profile()
 
     def _load_profile(self) -> dict[str, str]:
+        """Load the persistent user profile from local storage."""
         if not self.persist:
             return {}
         self.profile_path.parent.mkdir(parents=True, exist_ok=True)
@@ -118,6 +127,7 @@ class Memory:
             return {}
 
     def _save_profile(self) -> None:
+        """Persist the current user profile to local storage."""
         if not self.persist:
             return
         try:

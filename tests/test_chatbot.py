@@ -9,30 +9,35 @@ from __future__ import annotations
 from hexora.core.chatbot import HexoraChatbot
 
 
-def test_chatbot_greeting():
+def test_chatbot_greeting() -> None:
+    """Verify the chatbot responds to a greeting."""
     answer = HexoraChatbot().respond("halo")
     assert answer
 
 
-def test_chatbot_calculation():
+def test_chatbot_calculation() -> None:
+    """Verify natural-language calculation requests are routed."""
     answer = HexoraChatbot().respond("hitung 7 + 5")
     assert "12" in answer
 
 
-def test_chatbot_remembers_profile_per_session():
+def test_chatbot_remembers_profile_per_session() -> None:
+    """Verify profile information can be recalled in the active bot."""
     bot = HexoraChatbot()
     bot.memory.profile.clear()
     assert "Raka" in bot.respond("nama saya Raka")
     assert "Raka" in bot.respond("nama saya siapa")
 
 
-def test_chatbot_detects_user_emotion():
+def test_chatbot_detects_user_emotion() -> None:
+    """Verify emotional user messages receive a supportive response."""
     bot = HexoraChatbot()
     answer = bot.respond("Aku lagi sedih banget")
     assert "sedih" in answer.lower() or "berat" in answer.lower()
 
 
-def test_slash_help_lists_every_required_command():
+def test_slash_help_lists_every_required_command() -> None:
+    """Verify help includes all required slash commands."""
     bot = HexoraChatbot()
     help_text = bot.respond("/help")
     required = (
@@ -92,7 +97,8 @@ def test_slash_help_lists_every_required_command():
         assert command in help_text
 
 
-def test_core_slash_commands_work():
+def test_core_slash_commands_work() -> None:
+    """Verify core utility and game slash commands return expected output."""
     bot = HexoraChatbot()
     assert "84" in bot.respond("/hitung 12 * (4 + 3)")
     assert "32" in bot.respond("/suhu 0 celsius fahrenheit").lower()
@@ -102,7 +108,8 @@ def test_core_slash_commands_work():
     assert "Dadu" in bot.respond("/dadu")
 
 
-def test_all_slash_commands_return_responses():
+def test_all_slash_commands_return_responses() -> None:
+    """Verify every registered slash command returns a non-empty response."""
     bot = HexoraChatbot()
     commands = (
         "/help",

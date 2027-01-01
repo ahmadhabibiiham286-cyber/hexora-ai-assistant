@@ -198,8 +198,8 @@ git clone https://github.com/ahmadhabibiiham286-cyber/hexora-ai-assistant.git
 cd hexora-ai-assistant
 python3 -m venv .venv
 source .venv/bin/activate
-python -m pip install -r requirements.txt
-python main.py
+python -m pip install .
+hexora
 ```
 
 Pada Windows, gunakan pengaktifan virtual environment berikut.
@@ -663,8 +663,8 @@ git clone https://github.com/ahmadhabibiiham286-cyber/hexora-ai-assistant.git
 Set-Location hexora-ai-assistant
 py -3.10 -m venv .venv
 .\.venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
-python main.py
+python -m pip install .
+hexora
 ```
 
 Jika kebijakan PowerShell mencegah aktivasi, jalankan interpreter langsung: `.\.venv\Scripts\python.exe main.py`. Hindari mengubah kebijakan sistem secara global hanya untuk mengaktifkan proyek.
@@ -676,8 +676,8 @@ git clone https://github.com/ahmadhabibiiham286-cyber/hexora-ai-assistant.git
 cd hexora-ai-assistant
 py -3.10 -m venv .venv
 .venv\Scripts\activate.bat
-python -m pip install -r requirements.txt
-python main.py
+python -m pip install .
+hexora
 ```
 
 Untuk menjalankan skrip yang tersedia, gunakan `scripts\install.bat` atau `scripts\run.bat` setelah memeriksa isi skrip.
@@ -689,8 +689,8 @@ git clone https://github.com/ahmadhabibiiham286-cyber/hexora-ai-assistant.git
 cd hexora-ai-assistant
 python3 -m venv .venv
 . .venv/bin/activate
-python -m pip install -r requirements.txt
-python main.py
+python -m pip install .
+hexora
 ```
 
 Pada distribusi yang memisahkan modul virtual environment, pasang paket Python venv dari repositori sistem operasi terlebih dahulu. Hexora tidak mengubah interpreter sistem.
@@ -702,8 +702,8 @@ git clone https://github.com/ahmadhabibiiham286-cyber/hexora-ai-assistant.git
 cd hexora-ai-assistant
 python3 -m venv .venv
 source .venv/bin/activate
-python -m pip install -r requirements.txt
-python main.py
+python -m pip install .
+hexora
 ```
 
 Jika `python3` tidak tersedia, pasang Python dari sumber tepercaya yang Anda pilih. Gunakan virtual environment proyek agar dependensi terisolasi.
@@ -731,7 +731,7 @@ docker compose build
 docker compose run --rm hexora
 ```
 
-Build image pertama perlu image dasar tersedia secara lokal atau diunduh. Setelah image terbentuk, container tidak membutuhkan internet untuk fungsi Hexora. Compose mempertahankan direktori memori melalui volume bernama. Docker tidak wajib untuk menjalankan proyek.
+Build image pertama perlu image dasar tersedia secara lokal atau diunduh. Setelah image terbentuk, container tidak membutuhkan internet untuk fungsi Hexora. Compose mempertahankan memori, catatan, dan todo melalui volume bernama yang dipasang ke `/data`. Docker tidak wajib untuk menjalankan proyek.
 
 ### 🟣 Menjalankan Tanpa Instalasi Paket
 
@@ -945,6 +945,7 @@ hexora-ai-assistant/
 ├── SUPPORT.md
 ├── config.py
 ├── data/
+│   ├── __init__.py
 │   ├── dictionary.json
 │   ├── facts.json
 │   ├── jokes.json

@@ -25,6 +25,7 @@ class EmotionAnalyzer:
     }
 
     def analyze(self, text: str) -> dict[str, object]:
+        """Analyze the input text and identify its sentiment or emotion."""
         lowered = text.lower()
         found: dict[str, int] = {}
         for emotion, words in self.MOOD_WORDS.items():
@@ -58,6 +59,7 @@ class EmotionAnalyzer:
         return random.choice(("senang", "biasa", "semangat", "ngantuk"))
 
     def supportive_response(self, text: str) -> str:
+        """Return a supportive response for the detected user emotion."""
         emotion = str(self.analyze(text)["emotion"])
         if emotion == "sedih":
             return "Duh, pelan-pelan aja. Ceritain bagian yang paling berat, nanti kita urai satu-satu."

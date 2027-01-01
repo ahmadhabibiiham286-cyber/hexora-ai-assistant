@@ -31,6 +31,7 @@ class FunCommands:
     ]
 
     def match(self, message: str) -> str | None:
+        """Return a command response when the input matches this handler."""
         if "lelucon" in message or "joke" in message:
             return random.choice(self._load("jokes", self.JOKES))
         if "kutipan" in message or "quote" in message:
@@ -45,6 +46,7 @@ class FunCommands:
         return None
 
     def _load(self, name: str, fallback: list[str]) -> list[str]:
+        """Load the local data catalog, falling back to built-in entries when needed."""
         path = Path(__file__).resolve().parents[2] / "data" / f"{name}.json"
         try:
             data = json.loads(path.read_text(encoding="utf-8"))

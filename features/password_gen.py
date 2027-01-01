@@ -11,13 +11,15 @@ import string
 
 
 class PasswordGenerator:
-    def __init__(self):
+    def __init__(self) -> None:
+        """Initialize this component and its local state."""
         self.lower = string.ascii_lowercase
         self.upper = string.ascii_uppercase
         self.digits = string.digits
         self.symbols = "!@#$%^&*()-_=+"
 
-    def generate(self, length=16, symbols=True):
+    def generate(self, length: int=16, symbols: bool=True) -> str:
+        """Generate a cryptographically secure random password."""
         if length < 8:
             raise ValueError("Panjang kata sandi minimal 8 karakter")
         alphabet = self.lower + self.upper + self.digits
@@ -35,7 +37,8 @@ class PasswordGenerator:
         secrets.SystemRandom().shuffle(password)
         return "".join(password)
 
-    def strength(self, password):
+    def strength(self, password: str) -> int:
+        """Estimate password strength from its length and character classes."""
         score = 0
         if len(password) >= 8:
             score += 1

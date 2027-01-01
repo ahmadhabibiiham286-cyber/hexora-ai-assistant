@@ -8,16 +8,19 @@ from __future__ import annotations
 
 import sys
 import time
+from typing import TextIO
 
 
 class Typewriter:
     """Tampilkan teks satu karakter pada satu waktu."""
 
-    def __init__(self, delay: float = 0.015, stream=None) -> None:
+    def __init__(self, delay: float = 0.015, stream: TextIO | None = None) -> None:
+        """Initialize the typewriter with a delay and output stream."""
         self.delay = max(0.0, delay)
         self.stream = stream or sys.stdout
 
     def write(self, text: str, end: str = "\n") -> None:
+        """Write text to the configured stream with the typing effect."""
         try:
             for character in text:
                 self.stream.write(character)

@@ -228,6 +228,8 @@ python main.py
 ```
 Install Termux from a trusted distribution channel. A phone terminal may render the banner or emoji differently; text commands remain available.
 
+For a visual guide with copy buttons, download the [Hexora Android Tutorial APK](https://github.com/ahmadhabibiiham286-cyber/hexora-ai-assistant/releases/download/v1.0.0/Hexora-Install-Guide-v1.0.0.apk). This APK is a guide only; it does not automatically install or run Hexora.
+
 
 ### 🟣 Docker Compose
 
@@ -409,6 +411,12 @@ hexora-ai-assistant/
 ├── README_EN.md
 ├── SECURITY.md
 ├── SUPPORT.md
+├── android-tutorial/
+│   ├── AndroidManifest.xml
+│   ├── README.md
+│   ├── build-apk.sh
+│   ├── res/values/strings.xml
+│   └── src/id/hexora/tutorial/MainActivity.java
 ├── config.py
 ├── data/
 │   ├── __init__.py

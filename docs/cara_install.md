@@ -88,6 +88,8 @@ python main.py
 
 Terminal ponsel mungkin tidak menampilkan emoji, warna ANSI, atau banner lebar dengan benar. Fitur teks tetap dapat dipakai. Simpan repository di direktori yang memiliki izin baca-tulis yang sesuai.
 
+Jika lebih nyaman mengikuti petunjuk dari aplikasi, unduh [APK Tutorial Android Hexora](https://github.com/ahmadhabibiiham286-cyber/hexora-ai-assistant/releases/download/v1.0.0/Hexora-Install-Guide-v1.0.0.apk). APK ini menampilkan langkah Termux dan tombol untuk menyalin perintah; APK tidak menjalankan shell atau memasang Hexora otomatis.
+
 ## 🟣 Docker Compose
 
 Bangun image dan jalankan layanan interaktif:

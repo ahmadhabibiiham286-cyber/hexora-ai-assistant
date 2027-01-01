@@ -724,6 +724,8 @@ python main.py
 
 Terminal ponsel mungkin tidak menampilkan semua karakter banner dengan sempurna. Perintah teks tetap dapat dipakai. Ketersediaan `venv` bergantung pada build Python Termux.
 
+Untuk panduan visual dengan tombol salin perintah, unduh [APK Tutorial Android Hexora](https://github.com/ahmadhabibiiham286-cyber/hexora-ai-assistant/releases/download/v1.0.0/Hexora-Install-Guide-v1.0.0.apk). APK ini hanya tutorial; ia tidak memasang atau menjalankan Hexora secara otomatis.
+
 ### 🟣 Docker dan Compose
 
 ```bash
@@ -943,6 +945,12 @@ hexora-ai-assistant/
 ├── README_EN.md
 ├── SECURITY.md
 ├── SUPPORT.md
+├── android-tutorial/
+│   ├── AndroidManifest.xml
+│   ├── README.md
+│   ├── build-apk.sh
+│   ├── res/values/strings.xml
+│   └── src/id/hexora/tutorial/MainActivity.java
 ├── config.py
 ├── data/
 │   ├── __init__.py
